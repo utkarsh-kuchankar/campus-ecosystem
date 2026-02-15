@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Campus Ecosystem</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="brand">Campus Ecosystem</span>
+    <div class="user-info">
+      <span class="realtime-dot" title="Realtime connected"></span>
+      <span id="userName"></span>
+      <span id="userRole" class="role-badge"></span>
+      <button type="button" class="btn btn-logout" id="btnLogout">Logout</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <a href="#" data-page="dashboard" class="active">Dashboard</a>
+    <a href="#" data-page="grievances">Grievances</a>
+    <a href="#" data-page="academics">Academics</a>
+    <a href="#" data-page="opportunities">Opportunities</a>
+    <a href="#" data-page="announcements">Announcements</a>
+  </nav>
+
+  <main class="main-content">
+    <!-- Dashboard -->
+    <section id="page-dashboard" class="page">
+      <h1 class="page-title">Dashboard</h1>
+      <div id="dashboardStats" class="dashboard-stats"></div>
+      <div id="dashboardGrievanceBreakdown" class="dashboard-breakdown"></div>
+      <h2 class="page-subtitle">Recent Announcements</h2>
+      <div id="dashboardAnnouncements" class="card-list"></div>
+    </section>
+
+    <!-- Grievances -->
+    <section id="page-grievances" class="page hidden">
+      <h1 class="page-title">Grievance Management</h1>
+      <button type="button" class="btn btn-primary btn-sm" id="btnNewGrievance" style="margin-bottom:1rem;">Submit Grievance</button>
+      <div id="grievancesList" class="card-list"></div>
+    </section>
+
+    <!-- Academics -->
+    <section id="page-academics" class="page hidden">
+      <h1 class="page-title">Courses & Resources</h1>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnMyEnrollments">My Enrollments</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnAllCourses">All Courses</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnResources">Resources</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddCourse" style="display:none;">Add Course</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddResource" style="display:none;">Add Resource</button>
+      </div>
+      <div id="academicsContent"></div>
+    </section>
+
+    <!-- Opportunities -->
+    <section id="page-opportunities" class="page hidden">
+      <h1 class="page-title">Internships & Research</h1>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" data-filter="">All</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-filter="Internship">Internships</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-filter="Research">Research</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-filter="Project">Projects</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnNewOpportunity" style="display:none;">Post Opportunity</button>
+      </div>
+      <div id="opportunitiesList" class="grid-2"></div>
+    </section>
+
+    <!-- Announcements -->
+    <section id="page-announcements" class="page hidden">
+      <h1 class="page-title">Announcements</h1>
+      <button type="button" class="btn btn-primary btn-sm" id="btnNewAnnouncement" style="display:none; margin-bottom:1rem;">New Announcement</button>
+      <div id="announcementsList" class="card-list"></div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
